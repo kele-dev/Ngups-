@@ -1,0 +1,232 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/* ============================================
+   NGUPS! Design System — Light Mode
+   ============================================ */
+
+@theme inline {
+  /* Coffee Color Palette */
+  --color-coffee-50: #FDF8F3;
+  --color-coffee-100: #F5E6D3;
+  --color-coffee-200: #E8D0B3;
+  --color-coffee-300: #D4A574;
+  --color-coffee-400: #C08B5C;
+  --color-coffee-500: #A0714A;
+  --color-coffee-600: #8B5E3C;
+  --color-coffee-700: #6B4226;
+  --color-coffee-800: #4A2D19;
+  --color-coffee-900: #2A1A0E;
+
+  /* Light backgrounds */
+  --color-dark-base: #FFF9F3;
+  --color-dark-100: #FFFFFF;
+  --color-dark-200: #F5EDE4;
+  --color-dark-300: #EBE0D3;
+
+  /* Accent Colors */
+  --color-accent-warm: #E8920A;
+  --color-accent-hot: #DC2626;
+  --color-accent-cool: #4F46E5;
+  --color-accent-pink: #DB2777;
+  --color-accent-green: #16A34A;
+  --color-accent-blue: #2563EB;
+
+  /* Fonts */
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-jakarta), system-ui, sans-serif;
+
+  /* Custom animations */
+  --animate-pulse-promo: pulse-promo 2s ease-in-out infinite;
+  --animate-pulse-user: pulse-user 3s ease-in-out infinite;
+  --animate-glow-border: glow-border 3s ease-in-out infinite;
+  --animate-slide-up: slide-up 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-fade-in: fade-in 0.25s ease-out;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes pulse-promo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); }
+  50% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+}
+
+@keyframes pulse-user {
+  0%, 100% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.2), 0 4px 12px rgba(0,0,0,0.12); }
+  50% { box-shadow: 0 0 0 16px rgba(37, 99, 235, 0.06), 0 4px 12px rgba(0,0,0,0.12); }
+}
+
+@keyframes glow-border {
+  0%, 100% { border-color: rgba(220, 38, 38, 0.2); }
+  50% { border-color: rgba(220, 38, 38, 0.45); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4A574;
+  border-radius: 99px;
+}
+
+/* ============================================
+   MapLibre GL Overrides (Light)
+   ============================================ */
+
+.maplibregl-ctrl-attrib {
+  display: none !important;
+}
+
+.maplibregl-ctrl-group {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(139, 94, 60, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  width: 36px !important;
+  height: 36px !important;
+  border: none !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(139, 94, 60, 0.1) !important;
+}
+
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: sepia(0.3) hue-rotate(-10deg) brightness(0.4);
+}
+
+/* Custom Map Popup — Light */
+.maplibregl-popup-content {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(139, 94, 60, 0.15) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.05) !important;
+  color: #2A1A0E !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #FFFFFF !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #A0714A !important;
+  font-size: 20px !important;
+  right: 8px !important;
+  top: 8px !important;
+  z-index: 10;
+}
+
+.maplibregl-popup-close-button:hover {
+  color: #2A1A0E !important;
+  background: transparent !important;
+}
+
+/* ============================================
+   Custom Marker Styles
+   ============================================ */
+
+.coffee-marker {
+  width: 44px;
+  height: 44px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.coffee-marker:hover {
+  transform: rotate(-45deg) scale(1.15);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+}
+
+.coffee-marker-inner {
+  transform: rotate(45deg);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.coffee-marker.crowd-green {
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  border-color: #BBF7D0;
+}
+
+.coffee-marker.crowd-yellow {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  border-color: #FDE68A;
+}
+
+.coffee-marker.crowd-red {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  border-color: #FECACA;
+}
+
+.coffee-marker.has-promo {
+  animation: pulse-promo 2s ease-in-out infinite;
+}
+
+.user-location-marker {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2563EB;
+  border: 3px solid white;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+  animation: pulse-user 3s ease-in-out infinite;
+}
+
+/* ============================================
+   Glass Effect Utility — Light Mode
+   ============================================ */
+
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 94, 60, 0.1);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(139, 94, 60, 0.2);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
