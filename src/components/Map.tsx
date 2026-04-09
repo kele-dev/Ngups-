@@ -25,33 +25,12 @@ export default function MapView({ shops, center, userLocation, onSelectShop }: M
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: {
-        version: 8,
-        sources: {
-          "carto-voyager": {
-            type: "raster",
-            tiles: [
-              "https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-              "https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-              "https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
-            ],
-            tileSize: 256,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/">CARTO</a>',
-          },
-        },
-        layers: [
-          {
-            id: "carto-voyager-layer",
-            type: "raster",
-            source: "carto-voyager",
-            minzoom: 0,
-            maxzoom: 20,
-          },
-        ],
-      },
+      style: "https://tiles.openfreemap.org/styles/positron",
       center: [center[1], center[0]], // MapLibre uses [lng, lat]
       zoom: 14,
       attributionControl: false,
+      maxZoom: 18,
+      minZoom: 10,
     });
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
